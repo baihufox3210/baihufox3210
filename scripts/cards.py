@@ -174,6 +174,9 @@ PROJECTS = [
 ]
 
 
+GUTTER = 10  # half of the 20px gap between the two cards in a row
+
+
 def project(idx, name, title, lines, tags):
     c = PALETTE[(idx - 1) % len(PALETTE)]
     w, h = 490, 240
@@ -196,7 +199,11 @@ def project(idx, name, title, lines, tags):
              f'font-size="12" xml:space="preserve">{tag_spans}</text>'
              f'<text x="{w - p}" y="{h - 24}" text-anchor="end" font-family="{MONO}" font-size="13" '
              f'fill="{c}">-&gt;</text></g>')
-    return svg(w, h, title, "".join(b))
+    # Cards sit two to a row at 50% each. The canvas is wider than the card by
+    # half the gutter, on the inner side, so the pair spans exactly the full
+    # width of the other sections with a gap in the middle.
+    ox = 0 if idx % 2 else GUTTER
+    return svg(w + GUTTER, h, title, f'<g transform="translate({ox},0)">{"".join(b)}</g>')
 
 
 # ---------------------------------------------------------------- other projects

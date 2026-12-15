@@ -4,12 +4,9 @@
 <img src="./img/about.20325e6fea.svg" width="100%" alt="關於我" />
 <img src="./img/stack.e4b1d23457.svg" width="100%" alt="技術" />
 <img src="./img/divider-projects.12436e6946.svg" width="100%" alt="精選專案" />
-<a href="https://github.com/baihufox3210/chengyi-ime"><img src="./img/project-chengyi-ime.c78303feb9.svg" width="49%" alt="澄意注音 chengyi-ime" /></a>
-<a href="https://github.com/kiri-ai-labs/Veilgate"><img src="./img/project-veilgate.c6a983b6d5.svg" width="49%" alt="Veilgate" /></a>
-<a href="https://github.com/baihufox3210/AstraCore"><img src="./img/project-astracore.c578721e13.svg" width="49%" alt="AstraCore" /></a>
-<a href="https://github.com/baihufox3210/vitals-monitor"><img src="./img/project-vitals-monitor.1801f4f67a.svg" width="49%" alt="Vitals Monitor" /></a>
-<a href="https://github.com/baihufox3210/Mistbox"><img src="./img/project-mistbox.ed9d9b6ba6.svg" width="49%" alt="Mistbox" /></a>
-<a href="https://github.com/baihufox3210/echo"><img src="./img/project-echo.232be8aef5.svg" width="49%" alt="Echo" /></a>
+<a href="https://github.com/baihufox3210/chengyi-ime"><img src="./img/project-chengyi-ime.7f8ebbc59a.svg" width="50%" alt="澄意注音 chengyi-ime" /></a><a href="https://github.com/kiri-ai-labs/Veilgate"><img src="./img/project-veilgate.62dfe95f1d.svg" width="50%" alt="Veilgate" /></a>
+<a href="https://github.com/baihufox3210/AstraCore"><img src="./img/project-astracore.1baf47c28f.svg" width="50%" alt="AstraCore" /></a><a href="https://github.com/baihufox3210/vitals-monitor"><img src="./img/project-vitals-monitor.7958800a66.svg" width="50%" alt="Vitals Monitor" /></a>
+<a href="https://github.com/baihufox3210/Mistbox"><img src="./img/project-mistbox.d794523611.svg" width="50%" alt="Mistbox" /></a><a href="https://github.com/baihufox3210/echo"><img src="./img/project-echo.37103f1195.svg" width="50%" alt="Echo" /></a>
 <a href="https://github.com/baihufox3210?tab=repositories"><img src="./img/others.69588f32b8.svg" width="100%" alt="其他專案：Crux Controller、Rolebot、SysCore、Claude Wrapped、GFL、discord-theme、Discord-Logger、New-Year-countdown、USB-HID-Template" /></a>
 <img src="./img/overview.81a54d6414.svg" width="100%" alt="GitHub 數據" />
 <img src="./img/languages.7694c7ab1b.svg" width="100%" alt="語言比例" />
