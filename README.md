@@ -11,9 +11,9 @@
 <a href="https://github.com/baihufox3210/Mistbox"><img src="./img/project-mistbox.ed9d9b6ba6.svg" width="49%" alt="Mistbox" /></a>
 <a href="https://github.com/baihufox3210/echo"><img src="./img/project-echo.232be8aef5.svg" width="49%" alt="Echo" /></a>
 <a href="https://github.com/baihufox3210?tab=repositories"><img src="./img/others.69588f32b8.svg" width="100%" alt="其他專案：Crux Controller、Rolebot、SysCore、Claude Wrapped、GFL、discord-theme、Discord-Logger、New-Year-countdown、USB-HID-Template" /></a>
-<img src="./img/overview.843b775e2c.svg" width="100%" alt="GitHub 數據" />
+<img src="./img/overview.81a54d6414.svg" width="100%" alt="GitHub 數據" />
 <img src="./img/languages.7694c7ab1b.svg" width="100%" alt="語言比例" />
-<img src="./img/activity.b94d0eba56.svg" width="100%" alt="最近半年每週貢獻" />
+<img src="./img/activity.a2258c67d2.svg" width="100%" alt="最近半年每週貢獻" />
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./img/snake-dark.ef68cdd562.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./img/snake.e23f701d34.svg" />
