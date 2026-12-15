@@ -1,5 +1,5 @@
 <div align="center">
-<!-- Cards in assets/ come from scripts/cards.py; the charts come from scripts/stats.py and are rebuilt daily by .github/workflows/profile.yml -->
+<!-- Cards in assets/ come from scripts/cards.py; the charts come from scripts/stats.py and are rebuilt daily into charts/ by .github/workflows/profile.yml -->
 <img src="./assets/hero.svg" width="100%" alt="白狐 baihu：在 Linux 上用 Rust 打造自己每天會用的工具" />
 <img src="./assets/about.svg" width="100%" alt="關於我" />
 <img src="./assets/stack.svg" width="100%" alt="技術" />
@@ -11,13 +11,13 @@
 <a href="https://github.com/baihufox3210/Mistbox"><img src="./assets/project-mistbox.svg" width="49%" alt="Mistbox" /></a>
 <a href="https://github.com/baihufox3210/echo"><img src="./assets/project-echo.svg" width="49%" alt="Echo" /></a>
 <img src="./assets/divider-stats.svg" width="100%" alt="GitHub 活動" />
-<img src="https://raw.githubusercontent.com/baihufox3210/baihufox3210/output/overview.svg" width="100%" alt="GitHub 數據" />
-<img src="https://raw.githubusercontent.com/baihufox3210/baihufox3210/output/languages.svg" width="100%" alt="語言比例" />
-<img src="https://raw.githubusercontent.com/baihufox3210/baihufox3210/output/activity.svg" width="100%" alt="最近半年每週貢獻" />
+<img src="./charts/overview.svg" width="100%" alt="GitHub 數據" />
+<img src="./charts/languages.svg" width="100%" alt="語言比例" />
+<img src="./charts/activity.svg" width="100%" alt="最近半年每週貢獻" />
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/baihufox3210/baihufox3210/output/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/baihufox3210/baihufox3210/output/snake.svg" />
-  <img src="https://raw.githubusercontent.com/baihufox3210/baihufox3210/output/snake-dark.svg" width="100%" alt="貢獻貪食蛇" />
+  <source media="(prefers-color-scheme: dark)" srcset="./charts/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./charts/snake.svg" />
+  <img src="./charts/snake-dark.svg" width="100%" alt="貢獻貪食蛇" />
 </picture>
 </div>
 

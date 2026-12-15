@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
     paths: ["scripts/**", ".github/workflows/profile.yml"]
+# Charts are committed to charts/ on main, so the README can use relative paths.
 
 permissions:
   contents: write
@@ -28,22 +29,25 @@ jobs:
       - name: Stats, languages and activity charts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/stats.py dist --user "${{ github.repository_owner }}"
+        run: python3 scripts/stats.py charts --user "${{ github.repository_owner }}"
 
       - name: Contribution snake
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg
-            dist/snake-dark.svg?palette=github-dark&color_snake=#7aa2f7&color_dots=#1a1b26,#2d3f76,#3d59a1,#7aa2f7,#bb9af7
+            charts/snake.svg
+            charts/snake-dark.svg?palette=github-dark&color_snake=#7aa2f7&color_dots=#1a1b26,#2d3f76,#3d59a1,#7aa2f7,#bb9af7
 
-      - name: Publish to the output branch
+      - name: Commit the charts
         run: |
-          cd dist
-          git init -q -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add charts
+          if git diff --cached --quiet; then
+            echo "Charts unchanged"
+            exit 0
+          fi
           git commit -q -m "Update profile charts"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
+          git pull -q --rebase origin main
+          git push origin HEAD:main
