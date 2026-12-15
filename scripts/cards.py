@@ -7,8 +7,8 @@ Edit the data below and run it again to change the cards.
 import os
 import sys
 
-from theme import (BG, PANEL, BORDER, LINE, FG, FG2, MUTED, ACCENT, SANS, MONO,
-                   esc, text_width, svg, frame, heading)
+from theme import (BG, PANEL, BORDER, LINE, FG, FG2, MUTED, ACCENT, BLUE, VIOLET, TEAL,
+                   AMBER, ROSE, LIME, SKY, PALETTE, SANS, MONO, esc, text_width, svg, frame, heading)
 
 W = 1000
 PAD = 48
@@ -33,29 +33,36 @@ def hero():
              f'font-size="56" font-weight="700" letter-spacing="1" fill="{FG}">白狐</text>'
              f'<text x="{PAD + 128}" y="152" font-family="{SANS}" font-size="56" font-weight="300" '
              f'fill="{FG2}">baihu</text></g>')
-    b.append(f'<rect class="grow" style="animation-delay:.2s" x="{PAD}" y="176" width="32" height="2" fill="{ACCENT}"/>')
+    for i, c in enumerate([BLUE, VIOLET, TEAL, AMBER]):
+        b.append(f'<rect class="grow" style="animation-delay:{.2 + i * .06:.2f}s" x="{PAD + i * 14}" y="176" '
+                 f'width="10" height="2" rx="1" fill="{c}"/>')
     b.append(f'<g class="rise" style="animation-delay:.16s"><text x="{PAD}" y="214" font-family="{SANS}" '
              f'font-size="16" fill="{FG2}">在 Linux 上用 Rust 打造自己每天會用的工具。</text></g>')
-    b.append(f'<g class="rise" style="animation-delay:.24s"><text x="{PAD}" y="250" font-family="{MONO}" '
-             f'font-size="12" letter-spacing="1" fill="{MUTED}">Rust  ·  Linux  ·  fcitx5  ·  LLM  ·  FRC</text></g>')
+    x = PAD
+    for i, t in enumerate(["Rust", "Linux", "fcitx5", "LLM", "FRC"]):
+        c = PALETTE[i]
+        b.append(f'<g class="rise" style="animation-delay:{.24 + i * .05:.2f}s">'
+                 f'<circle cx="{x + 3}" cy="246" r="3" fill="{c}"/>'
+                 f'<text x="{x + 12}" y="250" font-family="{MONO}" font-size="12" fill="{FG2}">{t}</text></g>')
+        x += 12 + text_width(t, 12, True) + 22
     # terminal, inset 40px on every side of the right panel
     tx, ty = 560, 40
     tw, th = W - 40 - tx, h - 80
     b.append(f'<g class="fade" style="animation-delay:.15s">'
              f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="10" fill="{PANEL}" stroke="{BORDER}"/>'
              f'<line x1="{tx}" y1="{ty + 34}" x2="{tx + tw}" y2="{ty + 34}" stroke="{BORDER}"/>')
-    for i in range(3):
-        b.append(f'<circle cx="{tx + 20 + i * 15}" cy="{ty + 17}" r="4" fill="none" stroke="{MUTED}"/>')
+    for i, c in enumerate([ROSE, AMBER, LIME]):
+        b.append(f'<circle cx="{tx + 20 + i * 15}" cy="{ty + 17}" r="4" fill="{c}" fill-opacity=".85"/>')
     b.append(f'<text x="{tx + tw - 18}" y="{ty + 21}" text-anchor="end" font-family="{MONO}" '
              f'font-size="11" fill="{MUTED}">~ zsh</text></g>')
     lines = [
         [("$ ", ACCENT), ("whoami", FG)],
         [("baihu", FG2)],
         [("$ ", ACCENT), ("ls ~/projects", FG)],
-        [("chengyi-ime  Veilgate  AstraCore", FG2)],
-        [("vitals-monitor  Mistbox  echo", FG2)],
+        [("chengyi-ime  ", BLUE), ("Veilgate  ", VIOLET), ("AstraCore", TEAL)],
+        [("vitals-monitor  ", AMBER), ("Mistbox  ", ROSE), ("echo", LIME)],
         [("$ ", ACCENT), ("cargo build --release", FG)],
-        [("Finished ", ACCENT), ("release [optimized]", FG2)],
+        [("Finished ", LIME), ("release [optimized]", FG2)],
     ]
     y = ty + 62
     for i, parts in enumerate(lines):
@@ -88,7 +95,8 @@ def about():
     for i, (k, v) in enumerate(ABOUT):
         b.append(f'<g class="rise" style="animation-delay:{.1 + i * .07:.2f}s">'
                  f'<line x1="{PAD}" y1="{y}" x2="{W - PAD}" y2="{y}" stroke="{BORDER}"/>'
-                 f'<text x="{PAD}" y="{y + 29}" font-family="{SANS}" font-size="14" fill="{MUTED}">{esc(k)}</text>'
+                 f'<circle cx="{PAD + 3}" cy="{y + 24}" r="3" fill="{PALETTE[i]}"/>'
+                 f'<text x="{PAD + 16}" y="{y + 29}" font-family="{SANS}" font-size="14" fill="{MUTED}">{esc(k)}</text>'
                  f'<text x="220" y="{y + 29}" font-family="{SANS}" font-size="15" fill="{FG}">{esc(v)}</text></g>')
         y += rh
     b.append(f'<line x1="{PAD}" y1="{y}" x2="{W - PAD}" y2="{y}" stroke="{BORDER}"/>')
@@ -114,10 +122,12 @@ def stack():
         x = PAD + ci * cw
         b.append(f'<g class="rise" style="animation-delay:{.1 + ci * .08:.2f}s">'
                  f'<line x1="{x:.1f}" y1="{top}" x2="{x + cw - 24:.1f}" y2="{top}" stroke="{BORDER}"/>'
+                 f'<rect x="{x:.1f}" y="{top - 1}" width="28" height="2" rx="1" fill="{PALETTE[ci]}"/>'
                  f'<text x="{x:.1f}" y="{top + 28}" font-family="{SANS}" font-size="13" fill="{MUTED}">{esc(label)}</text></g>')
         for i, t in enumerate(items):
             b.append(f'<g class="rise" style="animation-delay:{.15 + ci * .08 + i * .03:.2f}s">'
-                     f'<text x="{x:.1f}" y="{top + 64 + i * rh}" font-family="{MONO}" font-size="14" '
+                     f'<rect x="{x:.1f}" y="{top + 55 + i * rh}" width="5" height="5" rx="1" fill="{PALETTE[ci]}" fill-opacity=".8"/>'
+                     f'<text x="{x + 14:.1f}" y="{top + 64 + i * rh}" font-family="{MONO}" font-size="14" '
                      f'fill="{FG}">{esc(t)}</text></g>')
     return svg(W, h, "技術", "".join(b))
 
@@ -146,11 +156,13 @@ PROJECTS = [
 
 
 def project(idx, name, title, lines, tags):
+    c = PALETTE[(idx - 1) % len(PALETTE)]
     w, h = 490, 240
     p = 32
     b = [frame(w, h),
          f'<g class="rise"><text x="{p}" y="46" font-family="{MONO}" font-size="11" letter-spacing="2" '
-         f'fill="{ACCENT}">{idx:02d}</text>'
+         f'fill="{c}">{idx:02d}</text>'
+         f'<rect x="{p + 26}" y="41" width="18" height="2" rx="1" fill="{c}" class="grow"/>'
          f'<text x="{w - p}" y="46" text-anchor="end" font-family="{MONO}" font-size="11" fill="{MUTED}">{esc(name)}</text>'
          f'<text x="{p}" y="84" font-family="{SANS}" font-size="21" font-weight="600" fill="{FG}">{esc(title)}</text></g>']
     y = 118
@@ -159,10 +171,12 @@ def project(idx, name, title, lines, tags):
                  f'font-family="{SANS}" font-size="14" fill="{FG2}">{esc(ln)}</text></g>')
         y += 23
     b.append(f'<line x1="{p}" y1="{h - 52}" x2="{w - p}" y2="{h - 52}" stroke="{BORDER}"/>')
+    sep = f'<tspan fill="{BORDER}">  /  </tspan>'
+    tag_spans = sep.join(f'<tspan fill="{c}">{esc(t)}</tspan>' for t in tags)
     b.append(f'<g class="rise" style="animation-delay:.25s"><text x="{p}" y="{h - 24}" font-family="{MONO}" '
-             f'font-size="12" fill="{MUTED}" xml:space="preserve">{esc("  /  ".join(tags))}</text>'
+             f'font-size="12" xml:space="preserve">{tag_spans}</text>'
              f'<text x="{w - p}" y="{h - 24}" text-anchor="end" font-family="{MONO}" font-size="13" '
-             f'fill="{FG2}">-&gt;</text></g>')
+             f'fill="{c}">-&gt;</text></g>')
     return svg(w, h, title, "".join(b))
 
 
@@ -190,7 +204,7 @@ def others():
     for i, (title, desc) in enumerate(OTHERS):
         b.append(f'<g class="rise" style="animation-delay:{.08 + i * .04:.2f}s">'
                  f'<line x1="{PAD}" y1="{y}" x2="{W - PAD}" y2="{y}" stroke="{BORDER}"/>'
-                 f'<text x="{PAD}" y="{y + 29}" font-family="{MONO}" font-size="11" letter-spacing="1.5" fill="{MUTED}">{i + 1:02d}</text>'
+                 f'<text x="{PAD}" y="{y + 29}" font-family="{MONO}" font-size="11" letter-spacing="1.5" fill="{PALETTE[i % len(PALETTE)]}">{i + 1:02d}</text>'
                  f'<text x="{PAD + 44}" y="{y + 29}" font-family="{MONO}" font-size="14" fill="{FG}">{esc(title)}</text>'
                  f'<text x="{PAD + 290}" y="{y + 29}" font-family="{SANS}" font-size="14" fill="{FG2}">{esc(desc)}</text></g>')
         y += rh

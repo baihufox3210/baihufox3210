@@ -10,8 +10,15 @@ FG = "#e6e8ee"
 FG2 = "#a3a8b6"
 MUTED = "#6b7080"
 ACCENT = "#8ab4ff"
-# Tints of the accent, for charts that need several series.
-RAMP = ["#8ab4ff", "#6d91d4", "#5574a8", "#41597f", "#33435d", "#283244", "#1f2532"]
+# Soft accents used sparingly for variety: one per project, column or series.
+BLUE = "#8ab4ff"
+VIOLET = "#c4a7ff"
+TEAL = "#7fd8c9"
+AMBER = "#f2c879"
+ROSE = "#f4a3b4"
+SKY = "#8fd0ff"
+LIME = "#b5e08a"
+PALETTE = [BLUE, VIOLET, TEAL, AMBER, ROSE, LIME, SKY]
 
 SANS = ("'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',"
         "'Segoe UI','Helvetica Neue',Arial,'WenQuanYi Zen Hei',sans-serif")

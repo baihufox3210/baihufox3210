@@ -14,13 +14,13 @@ import random
 import sys
 import urllib.request
 
-from theme import (BG, PANEL, BORDER, FG, FG2, MUTED, ACCENT, RAMP, SANS, MONO,
+from theme import (BG, PANEL, BORDER, FG, FG2, MUTED, ACCENT, PALETTE, BLUE, VIOLET, SANS, MONO,
                    esc, text_width, svg, frame, heading)
 
 W = 1000
 # Languages that would drown out the real code (notebooks, generated markup).
 SKIP_LANGS = {"Jupyter Notebook", "HTML", "TeX", "Makefile", "Dockerfile", "Shell"}
-LANG_COLORS = RAMP
+LANG_COLORS = PALETTE[:6] + [MUTED]
 
 QUERY = """
 query($login: String!) {
@@ -127,9 +127,10 @@ def overview(s):
         if i:
             b.append(f'<line x1="{x:.1f}" y1="{top + 22}" x2="{x:.1f}" y2="{top + 74}" stroke="{BORDER}"/>')
         tx = x + (0 if i == 0 else 22)
+        b.append(f'<rect class="grow" x="{tx:.1f}" y="{top + 18}" width="16" height="2" rx="1" fill="{PALETTE[i]}"/>')
         b.append(f'<g class="rise" style="animation-delay:{.1 + i * .06:.2f}s">'
                  f'<text x="{tx:.1f}" y="{top + 52}" font-family="{SANS}" font-size="28" font-weight="300" '
-                 f'fill="{ACCENT if i == 0 else FG}">{esc(value)}</text>'
+                 f'fill="{FG}">{esc(value)}</text>'
                  f'<text x="{tx:.1f}" y="{top + 76}" font-family="{SANS}" font-size="12.5" fill="{MUTED}">{esc(label)}</text></g>')
     b.append(f'<line x1="{pad}" y1="{top + 92}" x2="{W - pad}" y2="{top + 92}" stroke="{BORDER}"/>')
     return svg(W, h, "GitHub 數據", "".join(b))
@@ -188,12 +189,14 @@ def activity(s):
     n = len(vals)
     slot = pw / max(n, 1)
     bwid = max(3, slot * .5)
+    b.append('<defs><linearGradient id="bars" x1="0" y1="1" x2="0" y2="0">'
+             f'<stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{VIOLET}"/></linearGradient></defs>')
     for i, v in enumerate(vals):
         bh = ph * v / peak
         x = left + i * slot + (slot - bwid) / 2
         if bh > 0:
             b.append(f'<rect class="growy" style="animation-delay:{i * .015:.3f}s" x="{x:.1f}" y="{bottom - bh:.1f}" '
-                     f'width="{bwid:.1f}" height="{bh:.1f}" rx="{min(3, bwid / 2):.1f}" fill="{ACCENT}" fill-opacity="{.35 + .65 * v / peak:.2f}"/>')
+                     f'width="{bwid:.1f}" height="{bh:.1f}" rx="{min(3, bwid / 2):.1f}" fill="url(#bars)" fill-opacity="{.55 + .45 * v / peak:.2f}"/>')
     # month labels at the first week of each month
     seen = set()
     for i, w in enumerate(weeks):
