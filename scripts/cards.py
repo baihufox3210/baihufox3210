@@ -113,22 +113,41 @@ STACK = [
 
 
 def stack():
-    rows = max(len(items) for _, items in STACK)
-    top, rh = 112, 28
-    h = top + 40 + rows * rh + 28
+    """One row per group: a coloured label on the left, chips running across."""
+    top, rh, chip_h, gap = 112, 58, 28, 10
+    left = PAD + 150
+    rows = []
+    for label, items in STACK:
+        lines, x = [[]], left
+        for t in items:
+            cw = text_width(t, 13, True) + 26
+            if x + cw > W - PAD and lines[-1]:
+                lines.append([])
+                x = left
+            lines[-1].append((t, x, cw))
+            x += cw + gap
+        rows.append((label, lines))
+    h = top + sum(rh + (len(lines) - 1) * (chip_h + gap) for _, lines in rows) + 28
     b = [frame(W, h), heading(PAD, 72, "技術", "Stack")]
-    cw = (W - 2 * PAD) / len(STACK)
-    for ci, (label, items) in enumerate(STACK):
-        x = PAD + ci * cw
+    y = top
+    for ci, (label, lines) in enumerate(rows):
+        c = PALETTE[ci]
+        rows_h = rh + (len(lines) - 1) * (chip_h + gap)
+        mid = y + rh / 2
         b.append(f'<g class="rise" style="animation-delay:{.1 + ci * .08:.2f}s">'
-                 f'<line x1="{x:.1f}" y1="{top}" x2="{x + cw - 24:.1f}" y2="{top}" stroke="{BORDER}"/>'
-                 f'<rect x="{x:.1f}" y="{top - 1}" width="28" height="2" rx="1" fill="{PALETTE[ci]}"/>'
-                 f'<text x="{x:.1f}" y="{top + 28}" font-family="{SANS}" font-size="13" fill="{MUTED}">{esc(label)}</text></g>')
-        for i, t in enumerate(items):
-            b.append(f'<g class="rise" style="animation-delay:{.15 + ci * .08 + i * .03:.2f}s">'
-                     f'<rect x="{x:.1f}" y="{top + 55 + i * rh}" width="5" height="5" rx="1" fill="{PALETTE[ci]}" fill-opacity=".8"/>'
-                     f'<text x="{x + 14:.1f}" y="{top + 64 + i * rh}" font-family="{MONO}" font-size="14" '
-                     f'fill="{FG}">{esc(t)}</text></g>')
+                 f'<line x1="{PAD}" y1="{y}" x2="{W - PAD}" y2="{y}" stroke="{BORDER}"/>'
+                 f'<rect x="{PAD}" y="{mid - 7:.1f}" width="3" height="14" rx="1.5" fill="{c}"/>'
+                 f'<text x="{PAD + 16}" y="{mid + 5:.1f}" font-family="{SANS}" font-size="14" fill="{FG2}">{esc(label)}</text></g>')
+        for li, line in enumerate(lines):
+            cy = mid - chip_h / 2 + li * (chip_h + gap)
+            for i, (t, x, cw) in enumerate(line):
+                b.append(f'<g class="rise" style="animation-delay:{.15 + ci * .08 + i * .03:.2f}s">'
+                         f'<rect x="{x:.1f}" y="{cy:.1f}" width="{cw:.1f}" height="{chip_h}" rx="{chip_h / 2}" '
+                         f'fill="{c}" fill-opacity=".08" stroke="{c}" stroke-opacity=".45"/>'
+                         f'<text x="{x + cw / 2:.1f}" y="{cy + 18.5:.1f}" text-anchor="middle" font-family="{MONO}" '
+                         f'font-size="13" fill="{FG}">{esc(t)}</text></g>')
+        y += rows_h
+    b.append(f'<line x1="{PAD}" y1="{y}" x2="{W - PAD}" y2="{y}" stroke="{BORDER}"/>')
     return svg(W, h, "技術", "".join(b))
 
 
