@@ -37,7 +37,7 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             charts/snake.svg
-            charts/snake-dark.svg?palette=github-dark&color_snake=#7aa2f7&color_dots=#1a1b26,#2d3f76,#3d59a1,#7aa2f7,#bb9af7
+            charts/snake-dark.svg?palette=github-dark&color_snake=#8ab4ff&color_dots=#161922,#1f2a40,#2f4570,#5574a8,#8ab4ff
 
       - name: Commit the charts
         run: |

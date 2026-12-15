@@ -14,13 +14,13 @@ import random
 import sys
 import urllib.request
 
-from theme import (BG, PANEL, BORDER, FG, FG2, MUTED, BLUE, PURPLE, CYAN, GREEN,
-                   ORANGE, RED, YELLOW, SANS, MONO, esc, text_width, svg, frame, heading)
+from theme import (BG, PANEL, BORDER, FG, FG2, MUTED, ACCENT, RAMP, SANS, MONO,
+                   esc, text_width, svg, frame, heading)
 
 W = 1000
 # Languages that would drown out the real code (notebooks, generated markup).
 SKIP_LANGS = {"Jupyter Notebook", "HTML", "TeX", "Makefile", "Dockerfile", "Shell"}
-LANG_COLORS = [BLUE, PURPLE, CYAN, GREEN, ORANGE, YELLOW, MUTED]
+LANG_COLORS = RAMP
 
 QUERY = """
 query($login: String!) {
@@ -114,20 +114,24 @@ def fmt(n):
 # ------------------------------------------------------------ overview
 def overview(s):
     current, longest = streaks(s["days"])
-    items = [("過去一年貢獻", fmt(s["total"]), BLUE), ("Commits", fmt(s["commits"]), PURPLE),
-             ("Pull requests", fmt(s["prs"]), CYAN), ("公開專案", fmt(s["repos"]), GREEN),
-             ("目前連續", f"{current} 天", ORANGE), ("最長連續", f"{longest} 天", YELLOW)]
-    h = 196
-    b = [frame(W, h), heading(36, 46, "數據")]
-    cw = (W - 72 - 5 * 12) / 6
-    for i, (label, value, color) in enumerate(items):
-        x = 36 + i * (cw + 12)
-        d = .1 + i * .07
-        b.append(f'<g class="rise" style="animation-delay:{d:.2f}s">'
-                 f'<rect x="{x:.1f}" y="72" width="{cw:.1f}" height="96" rx="12" fill="{PANEL}" stroke="{BORDER}"/>'
-                 f'<rect x="{x + 16:.1f}" y="88" width="22" height="4" rx="2" fill="{color}"/>'
-                 f'<text x="{x + 16:.1f}" y="134" font-family="{MONO}" font-size="28" font-weight="700" fill="{FG}">{esc(value)}</text>'
-                 f'<text x="{x + 16:.1f}" y="155" font-family="{SANS}" font-size="13" fill="{MUTED}">{esc(label)}</text></g>')
+    items = [("過去一年貢獻", fmt(s["total"])), ("Commits", fmt(s["commits"])),
+             ("Pull requests", fmt(s["prs"])), ("公開專案", fmt(s["repos"])),
+             ("目前連續", f"{current} 天"), ("最長連續", f"{longest} 天")]
+    pad, top = 48, 112
+    h = top + 92 + 28
+    b = [frame(W, h), heading(pad, 72, "數據", "Numbers")]
+    cw = (W - 2 * pad) / len(items)
+    b.append(f'<line x1="{pad}" y1="{top}" x2="{W - pad}" y2="{top}" stroke="{BORDER}"/>')
+    for i, (label, value) in enumerate(items):
+        x = pad + i * cw
+        if i:
+            b.append(f'<line x1="{x:.1f}" y1="{top + 22}" x2="{x:.1f}" y2="{top + 74}" stroke="{BORDER}"/>')
+        tx = x + (0 if i == 0 else 22)
+        b.append(f'<g class="rise" style="animation-delay:{.1 + i * .06:.2f}s">'
+                 f'<text x="{tx:.1f}" y="{top + 52}" font-family="{SANS}" font-size="28" font-weight="300" '
+                 f'fill="{ACCENT if i == 0 else FG}">{esc(value)}</text>'
+                 f'<text x="{tx:.1f}" y="{top + 76}" font-family="{SANS}" font-size="12.5" fill="{MUTED}">{esc(label)}</text></g>')
+    b.append(f'<line x1="{pad}" y1="{top + 92}" x2="{W - pad}" y2="{top + 92}" stroke="{BORDER}"/>')
     return svg(W, h, "GitHub 數據", "".join(b))
 
 
@@ -139,26 +143,26 @@ def languages(s):
     if rest:
         top.append(("其他", rest))
     total = sum(v for _, v in top) or 1
-    h = 190
-    b = [frame(W, h), heading(36, 46, "語言比例")]
-    x, bw = 36, W - 72
-    b.append(f'<clipPath id="bar"><rect x="36" y="72" width="{bw}" height="16" rx="8"/></clipPath>'
-             f'<g clip-path="url(#bar)"><rect x="36" y="72" width="{bw}" height="16" fill="{PANEL}"/>')
+    pad = 48
+    h = 112 + 8 + 30 + ((len(top) + 3) // 4) * 34 + 20
+    b = [frame(W, h), heading(pad, 72, "語言比例", "Languages")]
+    x, bw, by = pad, W - 2 * pad, 112
+    b.append(f'<clipPath id="bar"><rect x="{pad}" y="{by}" width="{bw}" height="8" rx="4"/></clipPath>'
+             f'<g clip-path="url(#bar)"><rect x="{pad}" y="{by}" width="{bw}" height="8" fill="{PANEL}"/>')
     for i, (name, v) in enumerate(top):
         w = bw * v / total
-        b.append(f'<rect class="grow" style="animation-delay:{.1 + i * .08:.2f}s" x="{x:.2f}" y="72" '
-                 f'width="{w + .6:.2f}" height="16" fill="{LANG_COLORS[i]}"/>')
+        b.append(f'<rect class="grow" style="animation-delay:{.1 + i * .08:.2f}s" x="{x:.2f}" y="{by}" '
+                 f'width="{max(w - 2, .5):.2f}" height="8" fill="{LANG_COLORS[i]}"/>')
         x += w
     b.append('</g>')
-    # legend: up to 4 per row
     for i, (name, v) in enumerate(top):
         col, row = i % 4, i // 4
-        lx, ly = 40 + col * 232, 124 + row * 34
+        lx, ly = pad + col * ((W - 2 * pad) / 4), by + 50 + row * 34
         pct = 100 * v / total
         b.append(f'<g class="rise" style="animation-delay:{.3 + i * .06:.2f}s">'
-                 f'<circle cx="{lx + 6}" cy="{ly - 5}" r="6" fill="{LANG_COLORS[i]}"/>'
-                 f'<text x="{lx + 20}" y="{ly}" font-family="{SANS}" font-size="15" fill="{FG}">{esc(name)}</text>'
-                 f'<text x="{lx + 30 + text_width(name, 15):.0f}" y="{ly}" font-family="{MONO}" font-size="13" '
+                 f'<rect x="{lx:.1f}" y="{ly - 10}" width="10" height="10" rx="2" fill="{LANG_COLORS[i]}"/>'
+                 f'<text x="{lx + 20:.1f}" y="{ly}" font-family="{SANS}" font-size="14" fill="{FG}">{esc(name)}</text>'
+                 f'<text x="{lx + 30 + text_width(name, 14):.0f}" y="{ly}" font-family="{MONO}" font-size="12" '
                  f'fill="{MUTED}">{pct:.1f}%</text></g>')
     return svg(W, h, "語言比例", "".join(b))
 
@@ -168,9 +172,9 @@ def activity(s):
     days = s["days"][-182:]  # about six months
     weeks = [days[i:i + 7] for i in range(0, len(days), 7)]
     vals = [sum(c for _, c in w) for w in weeks]
-    h = 260
-    b = [frame(W, h), heading(36, 46, "最近半年每週貢獻")]
-    left, right, top, bottom = 64, W - 36, 78, h - 46
+    h = 300
+    b = [frame(W, h), heading(48, 72, "最近半年每週貢獻", "Weekly contributions")]
+    left, right, top, bottom = 82, W - 48, 106, h - 48
     ph, pw = bottom - top, right - left
     peak = max(vals + [1])
     step = max(1, -(-peak // 4))
@@ -183,15 +187,13 @@ def activity(s):
                  f'font-size="11" fill="{MUTED}">{step * k}</text>')
     n = len(vals)
     slot = pw / max(n, 1)
-    bwid = max(3, slot * .62)
-    b.append('<defs><linearGradient id="bg" x1="0" y1="1" x2="0" y2="0">'
-             f'<stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{PURPLE}"/></linearGradient></defs>')
+    bwid = max(3, slot * .5)
     for i, v in enumerate(vals):
         bh = ph * v / peak
         x = left + i * slot + (slot - bwid) / 2
         if bh > 0:
             b.append(f'<rect class="growy" style="animation-delay:{i * .015:.3f}s" x="{x:.1f}" y="{bottom - bh:.1f}" '
-                     f'width="{bwid:.1f}" height="{bh:.1f}" rx="{min(3, bwid / 2):.1f}" fill="url(#bg)"/>')
+                     f'width="{bwid:.1f}" height="{bh:.1f}" rx="{min(3, bwid / 2):.1f}" fill="{ACCENT}" fill-opacity="{.35 + .65 * v / peak:.2f}"/>')
     # month labels at the first week of each month
     seen = set()
     for i, w in enumerate(weeks):
