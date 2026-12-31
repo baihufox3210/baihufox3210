@@ -8,12 +8,12 @@
 <a href="https://github.com/baihufox3210/AstraCore"><img src="./img/project-astracore.1baf47c28f.svg" width="50%" alt="AstraCore" /></a><a href="https://github.com/baihufox3210/vitals-monitor"><img src="./img/project-vitals-monitor.7958800a66.svg" width="50%" alt="Vitals Monitor" /></a>
 <a href="https://github.com/baihufox3210/Mistbox"><img src="./img/project-mistbox.d794523611.svg" width="50%" alt="Mistbox" /></a><a href="https://github.com/baihufox3210/echo"><img src="./img/project-echo.37103f1195.svg" width="50%" alt="Echo" /></a>
 <a href="https://github.com/baihufox3210?tab=repositories"><img src="./img/others.69588f32b8.svg" width="100%" alt="其他專案：Crux Controller、Rolebot、SysCore、Claude Wrapped、GFL、discord-theme、Discord-Logger、New-Year-countdown、USB-HID-Template" /></a>
-<img src="./img/overview.7fd9385540.svg" width="100%" alt="GitHub 數據" />
-<img src="./img/languages.d627d5ed74.svg" width="100%" alt="語言比例" />
-<img src="./img/activity.8e7e963a87.svg" width="100%" alt="最近半年每週貢獻" />
+<img src="./img/overview.d4a6dc958a.svg" width="100%" alt="GitHub 數據" />
+<img src="./img/languages.e1e688821c.svg" width="100%" alt="語言比例" />
+<img src="./img/activity.8c06fd428f.svg" width="100%" alt="最近半年每週貢獻" />
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./img/snake-dark.042211c1ea.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./img/snake.e4d349fa6f.svg" />
-  <img src="./img/snake-dark.042211c1ea.svg" width="100%" alt="貢獻貪食蛇" />
+  <source media="(prefers-color-scheme: dark)" srcset="./img/snake-dark.3f2d313ac1.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./img/snake.e502c513e3.svg" />
+  <img src="./img/snake-dark.3f2d313ac1.svg" width="100%" alt="貢獻貪食蛇" />
 </picture>
 </div>
